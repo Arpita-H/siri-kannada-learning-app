@@ -1,0 +1,39 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Progress</title>
+    <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container">
+    <h2>Progress</h2>
+
+    <div th:if="${userName != null}">
+        <p>User: <strong th:text="${userName}">User</strong></p>
+        <p>Points: <strong th:text="${userPoints}">0</strong>  |  Level: <strong th:text="${userLevel}">1</strong></p>
+    </div>
+
+    <table border="1" cellpadding="6" cellspacing="0">
+        <thead>
+        <tr>
+            <th>Quiz</th>
+            <th>Score %</th>
+            <th>Completed</th>
+            <th>Completed At</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="p : ${progressList}">
+            <td th:text="${quizRepo.findById(p.quizId).get().title}">Quiz Title</td>
+            <td th:text="${p.score}">0</td>
+            <td th:text="${p.completed}">false</td>
+            <td th:text="${p.completedAt}">-</td>
+        </tr>
+        </tbody>
+    </table>
+
+    <p><a th:href="@{/quizzes}">Back to quizzes</a></p>
+</div>
+</body>
+</html>

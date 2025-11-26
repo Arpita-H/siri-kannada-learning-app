@@ -1,0 +1,18 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Available Quizzes</title>
+    <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container">
+    <h2>Available Quizzes</h2>
+    <ul>
+        <li th:each="q : ${quizzes}">
+            <a th:href="@{|/quizzes/${q.id}|}" th:text="${q.title}">Quiz Title</a>
+        </li>
+    </ul>
+</div>
+</body>
+</html>

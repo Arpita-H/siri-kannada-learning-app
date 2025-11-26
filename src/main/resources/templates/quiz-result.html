@@ -1,0 +1,22 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8"/>
+    <title>Quiz Result</title>
+    <link href="/css/styles.css" rel="stylesheet" />
+</head>
+<body>
+<div class="container">
+    <h2>Quiz Result</h2>
+    <p>Your score: <span th:text="${score}">0</span>%</p>
+
+    <div th:if="${userPoints != null}">
+        <p>Your points: <strong th:text="${userPoints}">0</strong></p>
+        <p>Your level: <strong th:text="${userLevel}">1</strong></p>
+    </div>
+
+    <a th:href="@{/progress}">View progress & attempts</a> |
+    <a th:href="@{/quizzes}">Back to quizzes</a>
+</div>
+</body>
+</html>
